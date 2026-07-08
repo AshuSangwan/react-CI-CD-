@@ -8,7 +8,7 @@ export default function Home() {
           <a href="#about" className="nav-link">About</a>
           <a href="#pricing" className="nav-link">Pricing</a>
         </div>
-        <a href="#get-started" className="btn">Get Started</a>
+        <a href="#get-started" className="btn">Get Started demo</a>
       </nav>
 
 
