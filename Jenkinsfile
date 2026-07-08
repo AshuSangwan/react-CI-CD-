@@ -7,43 +7,30 @@ pipeline{
         VERCEL_PROJECT_ID = credentials('vercel-project-id')
     }
 
- stages{
-        stage("Install"){
-            steps{
-                bat 'npm install'
-            }
-        }
-    }
- stages{
-        stage("Test"){
-            steps{
-                echo 'Skipping test not found'
-            }
-        }
-    }
- stages{
-        stage("Build"){
-            steps{
-                bat 'npm build'
-            }
-        }
-    }
-
-
-
     stages{
         stage("Checkout"){
             steps{
                 checkout scm
             }
         }
-    }
-
-     stages{
+        stage("Install"){
+            steps{
+                bat 'npm install'
+            }
+        }
+        stage("Test"){
+            steps{
+                echo 'Skipping test not found'
+            }
+        }
+        stage("Build"){
+            steps{
+                bat 'npm run build'
+            }
+        }
         stage("Deploy"){
             steps{
-                bat 'npm run vercel --prod --yes 
-                --token=%VERCEL_TOKEN%'
+                bat 'npx vercel --prod --yes --token=%VERCEL_TOKEN%'
             }
         }
     }
